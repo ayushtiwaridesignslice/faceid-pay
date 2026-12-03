@@ -1,0 +1,16 @@
+{
+  "name": "Face ID Pay · Super pay",
+  "short_name": "Face ID Pay",
+  "description": "Super pay Face ID activation prototype",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#d30ad7",
+  "theme_color": "#d30ad7",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

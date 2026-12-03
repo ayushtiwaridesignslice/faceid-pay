@@ -245,6 +245,7 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 .sb-cta { padding: 16px 24px 0; width: 100%; display: flex; justify-content: center; }
 .btn-brand { width: 100%; max-width: 345px; height: 48px; border-radius: 64px; background: var(--brand-bg); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .32px; transition: transform .15s, filter .15s; }
 .btn-brand:active { transform: scale(.98); filter: brightness(.94); }
+#activateBtn { touch-action: manipulation; }
 .sb-home { height: 34px; display: grid; place-items: center; width: 100%; }
 .sb-home span { width: 128px; height: 4px; border-radius: 40px; background: #e7e7e7; }
 
@@ -964,8 +965,8 @@ html.phone.can-fs .fs-gate { display: grid; }
   grab.addEventListener('pointerup', endDrag); grab.addEventListener('pointercancel', endDrag);
 
   // ---- 3. the demo grows into a full-page setup loader, then the bank's PIN screen slides in ----
-  $('#activateBtn').addEventListener('click', () => {
-    if (busy) return;
+  const activate = () => {
+    if (busy || !screen.classList.contains('sheet-open')) return;
     busy = true; enroll = true;
     sheet.classList.add('full');
     screen.dataset.page = 'setup';
@@ -973,7 +974,10 @@ html.phone.can-fs .fs-gate { display: grid; }
     later(200, speedLoader.start);
     later(450, speedSetup.stop);
     later(3000, openUpi);
-  });
+  };
+  // on phones a touch can lose its synthetic click, so a finger lifting on the button activates straight away
+  $('#activateBtn').addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') activate(); });
+  $('#activateBtn').addEventListener('click', activate);
 
   // Pay without Face ID goes straight to the PIN and skips registration
   $('#payBtn').addEventListener('click', () => {

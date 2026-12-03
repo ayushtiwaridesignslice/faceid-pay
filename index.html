@@ -408,9 +408,10 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 @media (max-width: 500px) { body { padding-left: 8px; padding-right: 8px; } }
 
 /* ---------- phone mode: on a real phone the frame drops away and the prototype runs edge to edge ---------- */
-html.phone, html.phone body { height: 100dvh; }
+/* pinned to the real visible window (not 100vh/dvh, which some Android modes over-report), so nothing scrolls */
+html.phone, html.phone body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 html.phone body { padding: 0; }
-html.phone .stage { display: block; }
+html.phone .stage { display: block; position: fixed; inset: 0; height: auto; }
 html.phone .notes { display: none; }
 html.phone .device-col, html.phone .device-wrap { width: 100%; height: 100%; }
 html.phone .device { position: relative; width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none !important; }

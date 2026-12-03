@@ -660,7 +660,7 @@ html.phone.can-fs .fs-gate { display: grid; }
   const fsTarget = document.documentElement;
   if (PHONE && !INSTALLED && (fsTarget.requestFullscreen || fsTarget.webkitRequestFullscreen) && document.fullscreenEnabled !== false) {
     // no in-page full-screen prompt: Android shows a system "swipe to exit full screen" toast for it.
-    // The home-screen app opens full screen on its own (manifest display: fullscreen), without that toast.
+    // The home-screen app opens full screen on its own (manifest display: standalone), without that toast.
   }
   document.getElementById('fsBtn').addEventListener('click', async () => {
     document.documentElement.classList.remove('can-fs');

@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Face ID Pay">
-<link rel="manifest" href="manifest.webmanifest?v=1796820411">
+<link rel="manifest" href="manifest.webmanifest?v=1796820655">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<meta name="build" content="1796820411">
+<meta name="build" content="1796820655">
 <script>
 (function () {
   var mine = document.querySelector('meta[name="build"]').content;
@@ -207,8 +207,8 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 .sheet.full { height: 100%; border-radius: 0; }
 .sheet::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 40%, #e02ee4 0%, var(--brand-bg) 45%, #a807ac 100%); opacity: 0; transition: opacity .7s var(--ease-in-out); }
 .sheet.full::before { opacity: 1; }
-.grabber { position: relative; height: 20px; display: grid; place-items: center; cursor: grab; touch-action: none; }
-.grabber span { width: 44px; height: 4px; border-radius: 4px; background: #e7e7e7; }
+.grabber { position: relative; height: 20px; pointer-events: none; }
+.grabber span { display: none; }
 .sheet.full .grabber { opacity: 0; }
 
 /* the looping "video": phone + Pinless transaction toggle. Positions are the Figma ones inside a 284×182 box. */
@@ -591,7 +591,7 @@ html.phone.can-fs .fs-gate { display: grid; }
                 <span class="sb-tag"><img src="assets/sheet2/shield.svg" width="12" height="12" alt="">100% secure</span>
                 <div class="sb-title" id="sbTitle">Skip PIN upto ₹10,000</div>
               </div>
-              <p class="sb-consent">I consent to use biometric authentication for transactions, and accept slice &amp; HDFC Bank's T&amp;Cs</p>
+              <p class="sb-consent">I consent to use biometric authentication for transactions, and accept slice &amp; SBI Bank's T&amp;Cs</p>
               <div class="sb-cta"><button class="btn-brand" id="activateBtn" type="button">Activate <span data-fid></span></button></div>
               <div class="sb-upi">POWERED BY<img src="assets/upi.svg" width="32" height="16" alt="UPI"></div>
               <div class="sb-home"><span></span></div>

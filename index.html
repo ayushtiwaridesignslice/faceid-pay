@@ -873,6 +873,21 @@ html.phone.can-fs .fs-gate { display: grid; }
     screen.dataset.page = name;
   }
 
+  // phone: the system status and gesture bars take the colour of the screen showing, so they blend in
+  if (PHONE) {
+    let tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) { tc = document.createElement('meta'); tc.name = 'theme-color'; document.head.appendChild(tc); }
+    const BAR = { pay: '#d30ad7', setup: '#d30ad7', reg: '#d30ad7', upi: '#f1f1f1', paying: '#ffffff', paid: '#ffffff' };
+    const paintBars = () => {
+      const p = screen.dataset.page;
+      const c = p === 'pay' && screen.classList.contains('sheet-open') ? '#87068a' : (BAR[p] || '#d30ad7');
+      if (tc.content !== c) tc.content = c;
+      document.documentElement.style.background = document.body.style.background = c;
+    };
+    new MutationObserver(paintBars).observe(screen, { attributes: true, attributeFilter: ['class', 'data-page'] });
+    paintBars();
+  }
+
   // ---- amount keypad (same as the nudge prototype) ----
   let amt = '1200';
   const amtEl = $('#amt');

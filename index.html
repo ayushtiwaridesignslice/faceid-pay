@@ -240,14 +240,22 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 
 .sheet-body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; transition: opacity .3s, transform .5s var(--ease-in-out); }
 .sheet.full .sheet-body { opacity: 0; transform: translateY(40px); pointer-events: none; }
-.sb-title { width: 100%; padding: 12px 32px; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: .48px; }
+/* Figma 31130:26840: tag + title, consent, Activate, Powered by UPI, gesture bar */
+.sb-head { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 12px 32px; }
+.sb-tag { display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px 4px 6px; border-radius: 12px; background: #e0f4e8; color: #00a63e; font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: .2px; }
+.sb-tag img { display: block; }
+.sb-title { width: 100%; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: .48px; }
 .sb-consent { width: 100%; padding: 0 32px; margin: 0; font-size: 12px; line-height: 16px; letter-spacing: .24px; color: var(--ink-3); }
-.sb-cta { padding: 16px 24px 0; width: 100%; display: flex; justify-content: center; }
+.sb-cta { padding: 16px 24px; width: 100%; display: flex; justify-content: center; }
+.sb-upi { height: 48px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 5px; line-height: 6px; letter-spacing: .4px; color: #777; }
+.sb-upi img { display: block; width: 32px; height: auto; filter: brightness(0) opacity(.6); }
+/* the loader's invisible caption sat over the Activate button and swallowed taps */
+.secure { pointer-events: none; }
 .btn-brand { width: 100%; max-width: 345px; height: 48px; border-radius: 64px; background: var(--brand-bg); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .32px; transition: transform .15s, filter .15s; }
 .btn-brand:active { transform: scale(.98); filter: brightness(.94); }
 #activateBtn { touch-action: manipulation; }
-.sb-home { height: 34px; display: grid; place-items: center; width: 100%; }
-.sb-home span { width: 128px; height: 4px; border-radius: 40px; background: #e7e7e7; }
+.sb-home { height: 20px; display: grid; place-items: center; width: 100%; }
+.sb-home span { width: 128px; height: 4px; border-radius: 40px; background: rgba(0,0,0,.3); }
 
 /* Face ID orb with a tick ring (same as the registration step) at the centre of a circuit board.
    Traces are drawn on the canvas around wherever the orb sits, so they follow it as the
@@ -565,9 +573,13 @@ html.phone.can-fs .fs-gate { display: grid; }
               </div>
             </div>
             <div class="sheet-body">
-              <div class="sb-title" id="sbTitle">Skip PIN upto ₹5,000</div>
-              <p class="sb-consent">I hereby provide my voluntary and explicit consent to slice and HDFC bank for the use of biometric authentication, as configured on my personal device to authorise UPI transactions through slice</p>
-              <div class="sb-cta"><button class="btn-brand" id="activateBtn" type="button">Activate payment <span data-fid></span></button></div>
+              <div class="sb-head">
+                <span class="sb-tag"><img src="assets/sheet2/shield.svg" width="12" height="12" alt="">100% secure</span>
+                <div class="sb-title" id="sbTitle">Skip PIN upto ₹10,000</div>
+              </div>
+              <p class="sb-consent">I consent to use biometric authentication for transactions, and accept slice &amp; HDFC Bank's T&amp;Cs</p>
+              <div class="sb-cta"><button class="btn-brand" id="activateBtn" type="button">Activate <span data-fid></span></button></div>
+              <div class="sb-upi">POWERED BY<img src="assets/upi.svg" width="32" height="16" alt="UPI"></div>
               <div class="sb-home"><span></span></div>
             </div>
             <div class="setup" role="status">

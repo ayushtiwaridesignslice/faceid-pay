@@ -4,7 +4,7 @@
   "description": "Super pay Face ID activation prototype",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#d30ad7",
   "theme_color": "#d30ad7",

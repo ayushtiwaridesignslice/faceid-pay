@@ -9,6 +9,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
+<meta name="build" content="1796820114">
+<script>
+(function () {
+  var mine = document.querySelector('meta[name="build"]').content;
+  function check() {
+    fetch('./?check=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<meta name="build" content="(\d+)">/);
+      if (m && m[1] !== mine) location.replace('./?v=' + m[1]);
+    }).catch(function () {});
+  }
+  check();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+})();
+</script>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head><body>
 <title>Face ID Flow V1</title>
